@@ -1,0 +1,2 @@
+CREATE DATABASE cloudhelpdesk_auth OWNER cloudhelpdesk;
+CREATE DATABASE cloudhelpdesk_tickets OWNER cloudhelpdesk;

@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudhelpdesk-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cloudhelpdesk
+      POSTGRES_PASSWORD: cloudhelpdesk_dev_password
+      POSTGRES_DB: postgres
+    ports:
+    - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudhelpdesk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    container_name: cloudhelpdesk-auth-service
+    working_dir: /src
+    volumes:
+      - ./src:/src
+    command: ["dotnet", "run", "--project", "CloudHelpDesk.AuthService/CloudHelpDesk.AuthService.csproj", "--urls", "http://0.0.0.0:5001"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5001
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=cloudhelpdesk_auth;Username=cloudhelpdesk;Password=cloudhelpdesk_dev_password
+      Jwt__Issuer: CloudHelpDesk.AuthService
+      Jwt__Audience: CloudHelpDesk.Client
+      Jwt__Secret: change-me-in-env
+      Cors__AllowedOrigins__0: http://localhost:5173
+    ports:
+      - "5001:5001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ticket-service:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    container_name: cloudhelpdesk-ticket-service
+    working_dir: /src
+    volumes:
+      - ./src:/src
+    command: ["dotnet", "run", "--project", "CloudHelpDesk.TicketService/CloudHelpDesk.TicketService.csproj", "--urls", "http://0.0.0.0:5002"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5002
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=cloudhelpdesk_tickets;Username=cloudhelpdesk;Password=cloudhelpdesk_dev_password
+      Jwt__Issuer: CloudHelpDesk.AuthService
+      Jwt__Audience: CloudHelpDesk.Client
+      Jwt__Secret: change-me-in-env
+      Cors__AllowedOrigins__0: http://localhost:5173
+    ports:
+      - "5002:5002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

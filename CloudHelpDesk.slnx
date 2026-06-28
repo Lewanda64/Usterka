@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/" />
+  <Folder Name="/backend/src/">
+    <Project Path="backend/src/CloudHelpDesk.AuthService/CloudHelpDesk.AuthService.csproj" />
+    <Project Path="backend/src/CloudHelpDesk.Shared/CloudHelpDesk.Shared.csproj" />
+    <Project Path="backend/src/CloudHelpDesk.TicketService/CloudHelpDesk.TicketService.csproj" />
+  </Folder>
+</Solution>

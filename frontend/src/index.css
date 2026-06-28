@@ -1,0 +1,42 @@
+:root {
+  --bg-page: #f3f7fb;
+  --bg-panel: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #556277;
+  --border: #d6e0ea;
+  --brand: #166b63;
+  --brand-strong: #0f4e48;
+  --brand-soft: #e8f5f2;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --shadow-soft: 0 8px 22px rgba(18, 38, 63, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 10%, #e4f3f1 0%, transparent 35%),
+    radial-gradient(circle at 85% 12%, #e8eef9 0%, transparent 32%),
+    var(--bg-page);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}

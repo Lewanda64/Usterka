@@ -1,0 +1,6 @@
+@CloudHelpDesk.TicketService_HostAddress = http://localhost:5051
+
+GET {{CloudHelpDesk.TicketService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
